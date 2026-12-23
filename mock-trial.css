@@ -81,6 +81,9 @@ h1 span { background: var(--mint); color: var(--navy); border: 1.5px solid; tran
 .example-picker { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 20px; padding: 14px; border: 2px dashed var(--purple); border-radius: 18px; background: #f3efff; }
 .example-picker .field { flex: 1 1 260px; margin: 0; }
 .example-picker .button { flex: 0 0 auto; }
+.actual-box { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #fff6c2; border: 2px solid #2d2350; }
+.actual-box p { margin: 6px 0 0; }
+.model-note { margin-top: 12px; font-size: 0.85em; color: #6b6480; }
 .example-picker { position: relative; border: 3px solid #2d2350; border-style: solid; background: linear-gradient(135deg, #fff6c2, #e4dcff); box-shadow: 6px 6px 0 #2d2350; transform: rotate(-0.4deg); }
 .example-picker::before { content: "✨ かんたん入力"; position: absolute; top: -13px; left: 16px; padding: 3px 12px; border: 2px solid #2d2350; border-radius: 999px; background: #ff8fb1; color: #2d2350; font-size: 13px; font-weight: 800; box-shadow: 2px 2px 0 #2d2350; transform: rotate(-2deg); }
 .example-picker .field span { color: #2d2350; font-size: 15px; }

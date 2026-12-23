@@ -345,6 +345,9 @@ function renderJudgment(values) {
   document.querySelector("#verdict").textContent = judgment.verdict;
   document.querySelector("#reasoning").textContent = judgment.reasoning;
   document.querySelector("#legal-hint").textContent = judgment.legalHint;
+  renderActualComparison(values, judgment);
+  document.querySelector("#model-note").textContent =
+    "※この模擬判決は学習用の簡略モデルです。実際の裁判の結果を予測するものではなく、死刑や無期懲役は扱っていません。";
 
   const partySummary = document.querySelector("#party-summary");
   partySummary.replaceChildren();
@@ -499,15 +502,15 @@ const examplePresets = {
   fraud: [
     { label: "「必ず儲かる」投資の勧誘", summary: "知人から『必ず儲かる』と勧められ出資金を払ったが、その後連絡が取れなくなった。", claim: "出資金の返還を求めたい。", response: "投資は自己責任であり、詐欺ではないと主張している。", evidence: "some", fault: "denied", damage: "200000", settlement: "none" },
     { label: "預かったお金の使い込み", summary: "友人から預かった現金を、返さずに自分の生活費に使ってしまったと本人が認めている。", claim: "預かった金額の返還を求めたい。", response: "一部は返す予定だと話している。", evidence: "strong", fault: "admitted", damage: "300000", settlement: "partial" },
-    { label: "ルフィ広域強盗事件（2022〜2023年・実際の事件）", summary: "2022年5月から2023年1月にかけて、フィリピンの収容施設にいた指示役らがSNSの「闇バイト」で日本各地の実行犯を集め、連続して強盗を行わせた。狛江市の住宅では90代の女性が死亡した。実行犯を含む26人が検挙され、実行犯22人の判決は懲役2年1月から無期懲役までと報じられている。（出典：Wikipedia「ルフィ広域強盗事件」。個別の判決内容は本文で確認してください）", claim: "事実関係を明らかにし、指示役を含めた責任の所在と厳正な処分を求めたい。", response: "実行役の立場によって関与の程度が異なり、量刑も大きく分かれたと報じられている。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "", settlement: "unknown",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
+    { label: "ルフィ広域強盗事件（2022〜2023年・実際の事件）", actual: "実行役の判決は、懲役2年1月から無期懲役までと報じられています（人によって大きく異なります）。", summary: "2022年5月から2023年1月にかけて、フィリピンの収容施設にいた指示役らがSNSの「闇バイト」で日本各地の実行犯を集め、連続して強盗を行わせた。狛江市の住宅では90代の女性が死亡した。実行犯を含む26人が検挙され、実行犯22人の判決は懲役2年1月から無期懲役までと報じられている。（出典：Wikipedia「ルフィ広域強盗事件」。個別の判決内容は本文で確認してください）", claim: "事実関係を明らかにし、指示役を含めた責任の所在と厳正な処分を求めたい。", response: "実行役の立場によって関与の程度が異なり、量刑も大きく分かれたと報じられている。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "", settlement: "unknown",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
   ],
   assault: [
     { label: "口論の末の暴行", summary: "飲み会で口論になり、相手の腕を掴んで突き飛ばされ、転倒して腰を痛めた。", claim: "治療費と慰謝料を支払ってほしい。", response: "腕を掴んだが、先に相手が手を出してきたと主張している。", evidence: "some", fault: "denied", damage: "80000", settlement: "none" },
     { label: "駅での接触から殴打", summary: "混雑した駅で肩がぶつかったことをきっかけに殴られ、前歯が折れた。目撃者が一人いる。", claim: "治療費の支払いと処罰を求めたい。", response: "肩が当たったのは認めるが、殴ってはいないと主張している。", evidence: "strong", fault: "denied", damage: "150000", settlement: "none" },
   ],
   murder: [
-    { label: "秋葉原通り魔事件（2008年・実際の事件）", summary: "2008年6月8日、東京都千代田区外神田でトラックで歩行者をはねた後、ナイフで通行人を次々に襲った。7人が死亡し、10人が重軽傷を負った。（出典：Wikipedia「秋葉原通り魔事件」。実際の判決は死刑で、2015年に確定）", claim: "事実関係を明らかにし、厳正な処分を求めたい。", response: "起訴された事実は大きく争われていない。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "", settlement: "unknown",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
-    { label: "京都アニメーション放火殺人事件（2019年・実際の事件）", summary: "2019年7月18日、京都市伏見区の京都アニメーション第1スタジオにガソリンをまいて放火した。36人が死亡し、34人が負傷した。（出典：Wikipedia「京都アニメーション放火殺人事件」。実際の判決は死刑で、2025年1月に確定）", claim: "事実関係を明らかにし、厳正な処分を求めたい。", response: "犯行の事実は大きく争われていない。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "", settlement: "unknown",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
+    { label: "秋葉原通り魔事件（2008年・実際の事件）", actual: "死刑（2015年に確定）。殺人罪などで起訴された事件で、死刑判決が確定したと報じられています。", summary: "2008年6月8日、東京都千代田区外神田でトラックで歩行者をはねた後、ナイフで通行人を次々に襲った。7人が死亡し、10人が重軽傷を負った。（出典：Wikipedia「秋葉原通り魔事件」。実際の判決は死刑で、2015年に確定）", claim: "事実関係を明らかにし、厳正な処分を求めたい。", response: "起訴された事実は大きく争われていない。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "", settlement: "unknown",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
+    { label: "京都アニメーション放火殺人事件（2019年・実際の事件）", actual: "死刑（2025年1月に確定）。放火殺人などで起訴された事件で、死刑判決が確定したと報じられています。", summary: "2019年7月18日、京都市伏見区の京都アニメーション第1スタジオにガソリンをまいて放火した。36人が死亡し、34人が負傷した。（出典：Wikipedia「京都アニメーション放火殺人事件」。実際の判決は死刑で、2025年1月に確定）", claim: "事実関係を明らかにし、厳正な処分を求めたい。", response: "犯行の事実は大きく争われていない。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "", settlement: "unknown",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
   ],
   intrusion: [
     { label: "元交際相手の部屋への無断侵入", summary: "別れた相手の部屋に合鍵を使って無断で入った。室内で物を取り出しているところを確認された。", claim: "無断侵入をやめさせ、謝罪をしてほしい。", response: "荷物を取りに来ただけで、勝手に入ったことは認めている。",     evidence: "strong", fault: "admitted", damage: "", settlement: "none", planning: "sudden", harm: "minor", record: "none", remorse: "yes" },
@@ -523,7 +526,7 @@ const examplePresets = {
   ],
   traffic: [
     { label: "駐車場での接触事故（交通事故）", summary: "駐車場で後退してきた車が、停車中の相手の車の側面に接触し、ドアに傷がついた。", claim: "修理費用を負担してほしい。", response: "接触はしたが、相手の車が近くに停まっていたことも影響したと考えている。", evidence: "strong", fault: "unclear", damage: "120000", settlement: "partial" },
-    { label: "池袋暴走事故（2019年・実際の事件）", summary: "2019年4月19日、東京都豊島区の池袋で乗用車が歩道に突っ込み、母娘2人が死亡し、他の人もけがをした。運転者は自動車運転処罰法違反などで起訴され、実刑判決が確定したと記載されている。（出典：Wikipedia「池袋暴走事故 (2019年)」。個別の量刑は本文で確認してください）", claim: "事実関係を明らかにし、被害者への賠償と厳正な処分を求めたい。", response: "運転していたことは争いがないと報じられている。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
+    { label: "池袋暴走事故（2019年・実際の事件）", actual: "実刑判決が確定したと記載されています（刑期の数字は本文で確認してください）。", summary: "2019年4月19日、東京都豊島区の池袋で乗用車が歩道に突っ込み、母娘2人が死亡し、他の人もけがをした。運転者は自動車運転処罰法違反などで起訴され、実刑判決が確定したと記載されている。（出典：Wikipedia「池袋暴走事故 (2019年)」。個別の量刑は本文で確認してください）", claim: "事実関係を明らかにし、被害者への賠償と厳正な処分を求めたい。", response: "運転していたことは争いがないと報じられている。詳しい主張は判決文や報道で確認してください。", evidence: "strong", fault: "admitted", damage: "",     planning: "planned", harm: "severe", social: "wide", record: "unknown", remorse: "unknown" },
   ],
   contract: [
     { label: "口約束の後払いの報酬", summary: "引っ越しの手伝いを頼み、作業後に報酬を払うと約束したが支払いがない。LINEのやり取りが残っている。", claim: "約束した報酬の支払いを求めたい。", response: "作業内容が聞いていたものと違ったので、払えないと主張している。", evidence: "some", fault: "denied", damage: "30000", settlement: "none" },
@@ -625,6 +628,18 @@ const applyExamplePreset = () => {
   }
   error.textContent = "";
   document.querySelector("#case-summary").focus();
+};
+
+const renderActualComparison = (values, judgment) => {
+  const box = document.querySelector("#actual-box");
+  const matched = Object.values(examplePresets)
+    .flat()
+    .find((preset) => preset.actual && preset.summary === values.summary);
+  box.hidden = !matched;
+  if (!matched) return;
+  document.querySelector("#actual-text").textContent = matched.actual;
+  document.querySelector("#actual-compare").textContent =
+    `模擬の結果：${judgment.verdict.replace(/。$/, "")}。実際の判決とは異なる場合があります。`;
 };
 
 caseTypeSelect.addEventListener("change", () => {
