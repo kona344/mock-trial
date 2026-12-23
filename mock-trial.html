@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffdc63">
+    <meta
+      name="description"
+      content="入力した事実をもとに、争点や判断理由を整理する学習用の模擬裁判"
+    >
+    <title>模擬裁判</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="mock-trial.css">
+    <script src="mock-trial-xlsx.js" defer></script>
+    <script src="mock-trial.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="mock-trial.html" aria-label="模擬裁判 ホーム">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 4v23M9 27h14M4 9l12-2 12 2M7 9l-5 11h10L7 9Zm18 0-5 11h10L25 9Z"/>
+          <path d="M2 20q5 7 10 0m8 0q5 7 10 0"/>
+        </svg>
+        <span>模擬裁判</span>
+      </a>
+      <a class="home-link" href="index.html">← Classnoteへ戻る</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <svg class="book" viewBox="0 0 168 118" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="87" cy="106" rx="49" ry="6" fill="#ded7ff" stroke="none"/>
+          <path d="M24 29q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13Z" fill="#ffdc63"/>
+          <path d="M133 15v-9m9 17 8-7m-4 18 11-1M20 78l8-4m0 16 6-7"/>
+          <g transform="rotate(-10 84 58)">
+            <path d="M48 35Q26 19 39 13q5-2 8 6M123 62q15 4 17-11" />
+            <rect x="47" y="13" width="75" height="85" rx="10" fill="#866bfa"/>
+            <rect x="47" y="77" width="75" height="20" rx="10" fill="white"/>
+            <path d="M62 87h51M61 15v61"/>
+            <path d="M95 87v19l8-5 8 5V87Z" fill="#ff837d"/>
+            <path d="M78 40v5m26-5v5m-19 8q6 9 12 0" stroke-width="5"/>
+            <path d="M72 52h4m30 0h4" stroke="#ffb8ad" stroke-width="6"/>
+          </g>
+          <path d="M146 68q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11Z" fill="#8de9ce"/>
+        </svg>
+        <h1 id="page-title">判決を考えよう！<span>学習・創作用</span></h1>
+        <p>架空の事件を入力すると、簡易ルールで模擬判決と判断理由を表示します。</p>
+        <p class="notice">個人情報や秘密情報は入力しないでください。結果は実際の判決や法的助言ではありません。</p>
+      </section>
+
+      <div class="workbench">
+        <section class="form-panel" aria-labelledby="form-title">
+          <div class="panel-heading">
+            <h2 id="form-title">事件を入力</h2>
+          </div>
+          <div class="example-picker">
+            <label class="field">
+              <span>キーワードで検索</span>
+              <input id="example-search" type="search" placeholder="例：詐欺、殺人、ペット" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>テーマに合う事例を選んで入力</span>
+              <select id="example-select"></select>
+            </label>
+            <button id="sample-button" class="button button-secondary" type="button">この事例を入力</button>
+          </div>
+          <form id="trial-form">
+            <label class="field">
+              <span>テーマ</span>
+              <select id="case-type" name="caseType">
+                <optgroup label="刑事事件">
+                  <option value="property">器物損壊・物の破損</option>
+                  <option value="theft">窃盗・強盗</option>
+                  <option value="fraud">詐欺・横領</option>
+                  <option value="assault">暴行・傷害</option>
+                  <option value="murder">殺人・殺人未遂</option>
+                  <option value="intrusion">住居侵入</option>
+                  <option value="drugs">薬物事件</option>
+                  <option value="otherCrime">その他の刑事事件</option>
+                </optgroup>
+                <optgroup label="民事・生活のトラブル">
+                  <option value="traffic">交通事故・損害</option>
+                  <option value="contract">契約・約束のトラブル</option>
+                  <option value="consumer">消費者トラブル</option>
+                  <option value="labor">労働問題</option>
+                  <option value="housing">賃貸・不動産</option>
+                  <option value="neighbor">近隣トラブル</option>
+                  <option value="defamation">名誉毀損・ネット上のトラブル</option>
+                  <option value="family">家族・相続</option>
+                  <option value="school">学校・職場のトラブル</option>
+                  <option value="other">その他の争い</option>
+                </optgroup>
+              </select>
+            </label>
+            <label class="field">
+              <span>事件の概要 <em>必須</em></span>
+              <textarea id="case-summary" name="summary" rows="3" maxlength="500" required placeholder="例：AがBの自転車を倒し、車輪が曲がった。"></textarea>
+            </label>
+            <h3>双方の主張と事情 <small>任意</small></h3>
+            <div class="field-grid">
+              <label class="field">
+                <span>申立人の主張</span>
+                <textarea id="claim" name="claim" rows="3" maxlength="300" placeholder="何を求めているか、その理由"></textarea>
+              </label>
+              <label class="field">
+                <span>相手側の主張</span>
+                <textarea id="response" name="response" rows="3" maxlength="300" placeholder="認める点・争う点・説明"></textarea>
+              </label>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>証拠の状況</span>
+                <select id="evidence" name="evidence">
+                  <option value="weak">少ない・はっきりしない</option>
+                  <option value="some" selected>一部ある（写真・記録など）</option>
+                  <option value="strong">複数あり、内容も具体的</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>責任に関する事情</span>
+                <select id="fault" name="fault">
+                  <option value="admitted">行為・責任を認めている</option>
+                  <option value="denied">行為・責任を争っている</option>
+                  <option value="unclear" selected>まだ分からない</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>金銭的な損害額（円）</span>
+                <input id="damage" name="damage" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="分からなければ空欄">
+              </label>
+              <label class="field">
+                <span>弁償・話し合いの状況</span>
+                <select id="settlement" name="settlement">
+                  <option value="none">まだしていない</option>
+                  <option value="partial">一部対応・話し合い中</option>
+                  <option value="resolved">弁償・合意ができている</option>
+                  <option value="unknown" selected>分からない・該当しない</option>
+                </select>
+              </label>
+            </div>
+            <h3>判決に使う詳細情報 <small>任意・入力すると結果が具体的になります</small></h3>
+            <div class="field-grid criminal-only">
+              <label class="field">
+                <span>犯行の計画性</span>
+                <select id="planning" name="planning">
+                  <option value="unknown" selected>分からない</option>
+                  <option value="planned">計画的だった</option>
+                  <option value="sudden">突発的だった</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>被害の大きさ</span>
+                <select id="harm" name="harm">
+                  <option value="unknown" selected>分からない</option>
+                  <option value="minor">軽微</option>
+                  <option value="moderate">通常</option>
+                  <option value="severe">重大（大きなけが・高額など）</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>社会的影響</span>
+                <select id="social" name="social">
+                  <option value="unknown" selected>分からない・特になし</option>
+                  <option value="local">地域に不安が広がった</option>
+                  <option value="wide">全国的に報道され、社会の不安を大きく招いた</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>前科・前歴</span>
+                <select id="record" name="record">
+                  <option value="unknown" selected>分からない</option>
+                  <option value="none">なし</option>
+                  <option value="has">あり</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>反省の状況</span>
+                <select id="remorse" name="remorse">
+                  <option value="unknown" selected>分からない</option>
+                  <option value="yes">反省している</option>
+                  <option value="no">反省していない・争う</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-grid civil-only" hidden>
+              <label class="field">
+                <span>申立人側の過失割合（%）</span>
+                <input id="claimant-fault" name="claimantFault" type="number" min="0" max="100" step="5" inputmode="numeric" placeholder="0〜100（分からなければ0）">
+              </label>
+            </div>
+
+            <details class="dataset-import">
+              <summary>Excelの判決例と照合 <small>任意</small></summary>
+              <p>「罪名」と「実際の判決（主文）」列がある .xlsx を選び、「読み込む」を押してください。</p>
+              <div class="dataset-controls">
+                <input id="sentencing-file" type="file" aria-label="Excelファイル" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                <button id="load-sentencing-file" class="button button-secondary" type="button">読み込む</button>
+              </div>
+              <p id="dataset-status" role="status" aria-live="polite">ファイルは端末内で処理し、保存・送信しません。</p>
+              <label class="field">
+                <span>罪名・検索キーワード</span>
+                <input id="offense-keywords" name="offenseKeywords" type="text" maxlength="100" placeholder="例：窃盗、器物損壊">
+              </label>
+            </details>
+            <div class="form-actions">
+              <p id="form-error" role="alert"></p>
+              <span>事件の概要だけで試せます</span>
+              <button class="button button-primary" type="submit">模擬判決を見る <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+
+        <section id="judgment" class="judgment-panel" aria-labelledby="judgment-title" hidden>
+          <div class="judgment-topline">
+            <h2 id="judgment-title" tabindex="-1">模擬判決</h2>
+            <a href="#case-type">入力に戻る ↑</a>
+          </div>
+          <div class="judgment-verdict">
+            <span class="verdict-label">主文（学習用）</span>
+            <p id="verdict"></p>
+          </div>
+          <div class="judgment-grid">
+            <article class="judgment-card full-width">
+              <h3>計算の内訳（学習用の模擬ルール）</h3>
+              <ol id="calc-steps" class="calc-steps"></ol>
+            </article>
+            <article class="judgment-card full-width">
+              <h3>判断理由</h3>
+              <p id="reasoning"></p>
+            </article>
+            <article class="judgment-card full-width">
+              <h3>事件の概要</h3>
+              <p id="case-summary-output"></p>
+            </article>
+            <article class="judgment-card">
+              <h3>双方の主張</h3>
+              <div id="party-summary"></div>
+            </article>
+            <article class="judgment-card">
+              <h3>次に確認したいこと</h3>
+              <ul id="next-steps"></ul>
+            </article>
+            <article class="judgment-card full-width">
+              <h3>関連する法令の手がかり</h3>
+              <p id="legal-hint"></p>
+            </article>
+          </div>
+          <section id="precedent-panel" class="precedent-panel" aria-labelledby="precedent-title" hidden>
+            <h3 id="precedent-title">読み込んだ判決例との照合</h3>
+            <p id="precedent-summary" class="precedent-summary"></p>
+            <div id="precedent-list" class="precedent-list"></div>
+          </section>
+          <p class="judgment-footnote">この結果は入力条件を単純化して整理しただけの模擬表示です。実際の有罪・無罪、責任、賠償額、処分を予測・決定するものではありません。</p>
+        </section>
+        <aside class="guide-panel">
+            <h2>裁判で考えること</h2>
+            <ol>
+              <li><span>01</span><div><strong>何が起きたか</strong><small>事実と意見を分けて整理</small></div></li>
+              <li><span>02</span><div><strong>何が争点か</strong><small>当事者の主張を比べる</small></div></li>
+              <li><span>03</span><div><strong>証拠は十分か</strong><small>主張を裏付ける記録を確認</small></div></li>
+              <li><span>04</span><div><strong>どんな結論が妥当か</strong><small>事情と不確実性も考慮</small></div></li>
+            </ol>
+            <div class="privacy-note"><span aria-hidden="true">◆</span> 入力内容はこの端末内だけで処理され、保存・送信されません。</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer><span>模擬裁判</span><span>学習・創作向け / 実際の法律相談ではありません</span></footer>
+  </body>
+</html>
